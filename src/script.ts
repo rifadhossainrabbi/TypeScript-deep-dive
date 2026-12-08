@@ -110,3 +110,128 @@ interface IAdmin extends IUser {
 }
 
 
+
+// 1. UNION TYPES
+
+let userId: string | number;
+
+userId = 101;
+console.log(userId);
+
+userId = "USER-101";
+console.log(userId);
+
+// userId = true; // Error
+
+// 2. UNION TYPE IN FUNCTION
+
+const printId = (id: string | number): void => {
+  console.log("Your ID is:", id);
+};
+
+printId(101);
+printId("ABC-202");
+
+
+// 3. TYPE NARROWING (typeof)
+
+const processValue = (value: string | number): void => {
+
+  if (typeof value === "string") {
+    console.log(value.toUpperCase());
+  } 
+  else {
+    console.log(value.toFixed(2));
+  }
+
+};
+
+processValue("rifad");
+processValue(100.567);
+
+// 4. LITERAL TYPES
+
+
+let status: "success" | "error" | "loading";
+
+status = "success";
+console.log(status);
+
+// status = "pending"; // Error
+
+
+// 5. UNION TYPE WITH OBJECT
+
+
+type User = {
+  name: string;
+  email: string;
+};
+
+type Admin = {
+  name: string;
+  permissions: string[];
+};
+
+const showUser = (person: User | Admin): void => {
+
+  console.log("Name:", person.name);
+
+  if ("email" in person) {
+    console.log("Email:", person.email);
+  } 
+  else {
+    console.log("Permissions:", person.permissions);
+  }
+
+};
+
+const normalUser: User = {
+  name: "Rifad",
+  email: "rifad@gmail.com"
+};
+
+const adminUser: Admin = {
+  name: "Admin",
+  permissions: ["create", "update", "delete"]
+};
+
+showUser(normalUser);
+showUser(adminUser);
+
+
+// 6. REAL LIFE EXAMPLE
+
+
+type OrderStatus = "pending" | "processing" | "completed" | "cancelled";
+
+const updateOrder = (orderStatus: OrderStatus): void => {
+
+  switch (orderStatus) {
+
+    case "pending":
+      console.log("Your order is waiting.");
+      break;
+
+    case "processing":
+      console.log("Your order is processing.");
+      break;
+
+    case "completed":
+      console.log("Your order is completed.");
+      break;
+
+    case "cancelled":
+      console.log("Your order is cancelled.");
+      break;
+
+    default:
+      console.log("Invalid order status.");
+
+  }
+
+};
+
+updateOrder("pending");
+updateOrder("completed");
+updateOrder("cancelled");
