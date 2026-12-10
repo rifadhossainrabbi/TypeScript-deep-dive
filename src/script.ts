@@ -235,3 +235,51 @@ const updateOrder = (orderStatus: OrderStatus): void => {
 updateOrder("pending");
 updateOrder("completed");
 updateOrder("cancelled");
+
+// ? Intersection Types
+
+type PersonalInfo = {
+  name: string;
+  age: number;
+};
+
+type ProfessionalInfo = {
+  skills: string[];
+  experience: number;
+};
+
+type Developer = PersonalInfo & ProfessionalInfo;
+
+const developer: Developer = {
+  name: "Rifad",
+  age: 22,
+  skills: ["React", "Next.js", "Node.js"],
+  experience: 1,
+};
+
+console.log(developer);
+console.log(developer.skills);
+
+// ? Optional Properties
+
+type UserProfile = {
+  name: string;
+  age: number;
+  email?: string;
+  phone?: string;
+};
+
+const userProfile1: UserProfile = {
+  name: "Rifad",
+  age: 22,
+};
+
+const userProfile2: UserProfile = {
+  name: "Rahim",
+  age: 23,
+  email: "rahim@gmail.com",
+  phone: "017XXXXXXXX",
+};
+
+console.log(userProfile1);
+console.log(userProfile2);
